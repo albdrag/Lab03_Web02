@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Conexión Backend</title>
+</head>
+<body>
+  <h1>Conectando al backend...</h1>
+  <div id="respuesta"></div>
+
+  <script>
+    fetch('http://localhost:3000/')
+      .then(res => res.text())
+      .then(data => {
+        console.log(data);
+        document.getElementById('respuesta').innerText = data;
+      })
+      .catch(err => {
+        console.error('Error al conectar con el backend:', err);
+        document.getElementById('respuesta').innerText = 'Error al conectar con el backend';
+      });
+  </script>
+</body>
+</html>
